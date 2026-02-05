@@ -296,7 +296,7 @@
                 <li>Copia la URL que te proporciona</li>
                 <li>Pega la URL en la línea 304 del código: <code>const SHEET_URL = 'TU_URL_AQUI';</code></li>
             </ol>
-            <p><strong>Formato esperado de columnas:</strong> Marca temporal, Area_Registro, Dirección de correo electrónico, Registro_SIU, Fecha_Proximo_Cargo, Monto_Domiciliacion, Matricula2</p>
+            <p><strong>Formato esperado de columnas:</strong> Marca temporal, Dirección de correo electrónico, Area_Registro, Matrícula, Fecha_Registro_SIU, Monto_Domiciliacion, Fecha_Proximo_Cargo, Matricula2</p>
         </div>
 
         <div class="filters-section">
@@ -361,7 +361,7 @@
         // ============================================
         // CONFIGURACIÓN: Pega aquí tu URL de Google Sheets
         // ============================================
-        const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSsJwiZyeM-WbqhMOpqrscIz2CX3TzTReNUv5zcfythQC60hvUbCaPeFri-6IbXTzfEagVRehugWjc-/pub?output=csv';  // ⬅️ PEGA AQUÍ LA URL DE TU GOOGLE SHEET PUBLICADO COMO CSV
+        const SHEET_URL = '';  // ⬅️ PEGA AQUÍ LA URL DE TU GOOGLE SHEET PUBLICADO COMO CSV
         
         // Si no tienes la URL, la app mostrará datos de ejemplo
         // ============================================
@@ -371,16 +371,14 @@
 
         // Datos de ejemplo para demostración
         const sampleData = [
-            ['8 jul 2025, 16:48:08', 'Exito Estudiantil', 'aldair.canales@utel.edu.mx', '8 jul 2025', '10 jul 2025', '51962406864', '200588949'],
-            ['13 oct 2025, 9:51:51', 'Exito Estudiantil', 'jnajeraama@utel.edu.mx', '13 oct 2025', '30 oct 2025', '413922200', '200335429'],
-            ['31 oct 2025, 12:07:57', 'Exito Estudiantil Internacional', 'raquel.arenas@utel.edu.mx', '31 oct 2025', '10 nov 2025', '290597330', '290597330'],
-            ['20 jul 2025, 19:43:29', 'Exito Estudiantil', 'lilian.perdomo@utel.edu.mx', '20 jul 2025', '10 ago 2025', '290597117', '290597117'],
-            ['21 jul 2025, 19:11:36', 'Exito Estudiantil', 'lilian.perdomo@utel.edu.mx', '21 jul 2025', '10 sept 2025', '290597019', '290597019'],
-            ['20 jul 2025, 19:47:30', 'Exito Estudiantil', 'lilian.perdomo@utel.edu.mx', '10 ago 2025', '20 jul 2025', '290596284', '290596284'],
-            ['20 jul 2025, 19:47:04', 'Exito Estudiantil', 'lilian.perdomo@utel.edu.mx', '20 jul 2025', '10 ago 2025', '290578968', '290578968'],
-            ['15 sept 2025, 10:30:22', 'Exito Estudiantil', 'maria.garcia@utel.edu.mx', '15 sept 2025', '25 sept 2025', '320145678', '200456789'],
-            ['22 ago 2025, 14:15:33', 'Exito Estudiantil Internacional', 'carlos.mendez@utel.edu.mx', '22 ago 2025', '5 sept 2025', '415678901', '200567890'],
-            ['3 nov 2025, 11:22:44', 'Exito Estudiantil', 'ana.lopez@utel.edu.mx', '3 nov 2025', '15 nov 2025', '298765432', '200678901']
+            ['4/2/2026 20:53:26', 'apalomimor@utel.edu.mx', 'Exito Estudiantil', '010647059', '4/2/2026', '730', '10/2/2026', '10647059'],
+            ['4/2/2026 20:53:49', 'apalomimor@utel.edu.mx', 'Exito Estudiantil', '010805437', '4/2/2026', '730', '10/2/2026', '10805437'],
+            ['4/2/2026 21:18:01', 'jcamachmax@utel.edu.mx', 'Exito Estudiantil', '010805904', '4/2/2026', '1490', '8/2/2026', '10805904'],
+            ['4/2/2026 21:19:11', 'jcamachmax@utel.edu.mx', 'Exito Estudiantil', '010805904', '4/2/2026', '1490', '8/3/2026', '10805904'],
+            ['4/2/2026 21:28:36', 'jcamachmax@utel.edu.mx', 'Exito Estudiantil', '010805904', '4/2/2026', '1490', '8/3/2026', '10805904'],
+            ['4/2/2026 21:40:47', 'fmarquer@utel.edu.mx', 'Exito Estudiantil', '010805387', '2/2/2026', '2110', '10/2/2026', '10805387'],
+            ['4/2/2026 22:26:15', 'kcruzcis@utel.edu.mx', 'Exito Estudiantil', '010813603', '4/2/2026', '1590', '10/3/2026', '10813603'],
+            ['4/2/2026 22:42:33', 'jcamachmax@utel.edu.mx', 'Exito Estudiantil', '010807630', '4/2/2026', '1800', '5/3/2026', '10807630']
         ];
 
         function parseCSV(csv) {
@@ -390,9 +388,18 @@
             for (let i = 1; i < lines.length; i++) {  // Skip header
                 const line = lines[i].trim();
                 if (line) {
-                    // Simple CSV parsing (puede mejorarse para CSVs más complejos)
+                    // Simple CSV parsing
                     const values = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''));
-                    if (values.length >= 7) {
+                    if (values.length >= 8) {
+                        // Orden de columnas en tu Sheet:
+                        // 0: Marca temporal
+                        // 1: Dirección de correo electrónico  
+                        // 2: Area_Registro
+                        // 3: Matrícula
+                        // 4: Fecha_Registro_SIU
+                        // 5: Monto_Domiciliacion
+                        // 6: Fecha_Proximo_Cargo
+                        // 7: Matricula2
                         result.push(values);
                     }
                 }
@@ -457,26 +464,40 @@
         }
 
         function parseDate(dateString) {
-            // Parsear fechas en formato "8 jul 2025, 16:48:08"
-            const months = {
-                'ene': 0, 'feb': 1, 'mar': 2, 'abr': 3, 'may': 4, 'jun': 5,
-                'jul': 6, 'ago': 7, 'sept': 8, 'oct': 9, 'nov': 10, 'dic': 11
-            };
-            
             try {
+                // Formato 1: "4/2/2026 20:53:26" (MM/DD/YYYY HH:MM:SS)
+                if (dateString.includes('/')) {
+                    const [datePart, timePart] = dateString.split(' ');
+                    const [month, day, year] = datePart.split('/').map(n => parseInt(n));
+                    
+                    if (timePart) {
+                        const [hour, minute, second] = timePart.split(':').map(n => parseInt(n));
+                        return new Date(year, month - 1, day, hour, minute, second);
+                    }
+                    return new Date(year, month - 1, day);
+                }
+                
+                // Formato 2: "8 jul 2025, 16:48:08" (DD mes YYYY, HH:MM:SS)
+                const months = {
+                    'ene': 0, 'feb': 1, 'mar': 2, 'abr': 3, 'may': 4, 'jun': 5,
+                    'jul': 6, 'ago': 7, 'sept': 8, 'oct': 9, 'nov': 10, 'dic': 11
+                };
+                
                 const parts = dateString.split(',');
-                if (parts.length < 2) return new Date(0);
+                if (parts.length >= 2) {
+                    const datePart = parts[0].trim().split(' ');
+                    const timePart = parts[1].trim();
+                    
+                    const day = parseInt(datePart[0]);
+                    const month = months[datePart[1].toLowerCase()];
+                    const year = parseInt(datePart[2]);
+                    
+                    const [hour, minute, second] = timePart.split(':').map(n => parseInt(n));
+                    
+                    return new Date(year, month, day, hour, minute, second);
+                }
                 
-                const datePart = parts[0].trim().split(' ');
-                const timePart = parts[1].trim();
-                
-                const day = parseInt(datePart[0]);
-                const month = months[datePart[1].toLowerCase()];
-                const year = parseInt(datePart[2]);
-                
-                const [hour, minute, second] = timePart.split(':').map(n => parseInt(n));
-                
-                return new Date(year, month, day, hour, minute, second);
+                return new Date(0);
             } catch (e) {
                 return new Date(0);
             }
@@ -488,11 +509,14 @@
             const areaFilter = document.getElementById('area-filter').value.toLowerCase().trim();
 
             filteredData = allData.filter(row => {
-                const [timestamp, area, email, registro, proximoCargo, monto, matricula] = row;
+                // Orden: 0=timestamp, 1=email, 2=area, 3=matricula, 4=registro, 5=monto, 6=proximoCargo, 7=matricula2
+                const email = row[1] || '';
+                const area = row[2] || '';
+                const matricula2 = row[7] || '';
                 
                 let match = true;
                 
-                if (matriculaFilter && matricula.toLowerCase() !== matriculaFilter) {
+                if (matriculaFilter && matricula2.toLowerCase() !== matriculaFilter) {
                     match = false;
                 }
                 
@@ -537,17 +561,25 @@
 
             filteredData.forEach((row, index) => {
                 const tr = document.createElement('tr');
-                const [timestamp, area, email, registro, proximoCargo, monto, matricula] = row;
+                // Orden: Marca temporal, Email, Area, Matrícula, Fecha Registro, Monto, Fecha Próximo, Matricula2
+                const timestamp = row[0] || '-';
+                const email = row[1] || '-';
+                const area = row[2] || '-';
+                const matricula = row[3] || '-';
+                const registro = row[4] || '-';
+                const monto = row[5] || '-';
+                const proximoCargo = row[6] || '-';
+                const matricula2 = row[7] || '-';
                 
                 tr.innerHTML = `
                     <td class="row-number">${index + 1}</td>
-                    <td>${timestamp || '-'}</td>
-                    <td>${area || '-'}</td>
-                    <td>${email || '-'}</td>
-                    <td>${registro || '-'}</td>
-                    <td>${proximoCargo || '-'}</td>
-                    <td>${monto || '-'}</td>
-                    <td>${matricula || '-'}</td>
+                    <td>${timestamp}</td>
+                    <td>${area}</td>
+                    <td>${email}</td>
+                    <td>${registro}</td>
+                    <td>${proximoCargo}</td>
+                    <td>${monto}</td>
+                    <td>${matricula2}</td>
                 `;
                 tbody.appendChild(tr);
             });
