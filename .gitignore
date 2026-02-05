@@ -1,0 +1,17 @@
+# No subir credenciales
+credentials.json
+*.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (si usas)
+node_modules/
